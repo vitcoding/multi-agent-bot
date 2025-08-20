@@ -6,6 +6,6 @@ __pycache__/
 !.env.sample
 
 *temp*
-*.log
+*.log*
 
 .langgraph_api

@@ -1,0 +1,8 @@
+langgraph-cli[inmem]==0.3.6
+langchain-ollama==0.3.6
+langgraph-supervisor==0.0.29
+pydantic-settings==2.10.1
+langchain-openai==0.3.28
+openai==1.99.3
+
+colorlog==6.9.0

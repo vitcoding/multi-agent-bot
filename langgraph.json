@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./supervisor.py:app"
+  },
+  "env": ".env"
+}
