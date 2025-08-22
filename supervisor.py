@@ -7,6 +7,7 @@ from agents.summary_agent import summary_agent
 from agents.time_agent import time_agent
 from ai_model import model
 from core.logger import configure_logger
+from tools.logs import get_log_separator
 
 log = configure_logger(__name__, log_to_file=True)
 
@@ -32,18 +33,6 @@ supervisor = create_supervisor(
 # Command: langgraph dev
 # LangGraph application
 app = supervisor.compile()
-
-
-def get_log_separator(
-    name: str = None,
-    sep: str = "-",
-    start_sep_count: int = 5,
-    end_sep_count: int = 25,
-) -> str:
-    start_sep = sep * start_sep_count
-    end_sep = sep * end_sep_count
-    separator_line = f"{start_sep}{name if name else ''}{end_sep}"
-    return separator_line
 
 
 async def main(stream: bool = False):
