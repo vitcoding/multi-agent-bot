@@ -1,5 +1,6 @@
 from langgraph_supervisor import create_supervisor
 
+from agents.agents_data import get_agents_data, get_agents_routes
 from agents.summary_agent import summary_agent
 from agents.time_agent import time_agent
 from ai_model import model
@@ -9,13 +10,11 @@ log = configure_logger(__name__, log_to_file=True)
 
 PROMPT = (
     "You are a helpful assistant acting as a supervisor, managing two specialized agents:\n"
-    "1. time_agent — handles current time and weekday queries\n"
-    "2. summary_agent — handles text summarization\n\n"
+    f"{get_agents_data()}\n\n"
     "Route each request to the correct agent:\n"
-    "- Time or weekday queries -> time_agent\n"
-    "- Summarization queries -> summary_agent\n"
-    "- Otherwise, handle the request yourself.\n"
+    f"{get_agents_routes()}\n"
 )
+log.debug(f"[supervisor:prompt]: \n{PROMPT}")
 
 # Supervisor
 supervisor = create_supervisor(
