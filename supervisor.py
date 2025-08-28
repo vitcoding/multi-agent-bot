@@ -1,6 +1,7 @@
 from langgraph_supervisor import create_supervisor
 
 from agents.agents_data import get_agents_data, get_agents_routes
+from agents.media_agent import media_agent
 from agents.summary_agent import summary_agent
 from agents.time_agent import time_agent
 from ai_model import model
@@ -19,7 +20,11 @@ log.debug(f"[supervisor:prompt]: \n{PROMPT}")
 # Supervisor
 supervisor = create_supervisor(
     model=model,
-    agents=[time_agent, summary_agent],
+    agents=[
+        time_agent,
+        summary_agent,
+        media_agent,
+    ],
     prompt=PROMPT,
     add_handoff_back_messages=True,
     output_mode="full_history",
