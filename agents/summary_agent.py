@@ -110,6 +110,10 @@ def generate_summary(text: str) -> dict:
         # Use invoke and get the content string
         ai_message = model.invoke(f"{PROMPT_SUMMARY}\n\nText:\n{text}")
         response_text = ai_message.content
+        log.debug(
+            "[summary_agent: generate_summary]\n"
+            f"response_text:\n{response_text}"
+        )
         return json.loads(response_text)
     except Exception as e:
         log.error(f"Error generating summary: {str(e)}", exc_info=True)
