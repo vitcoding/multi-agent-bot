@@ -6,3 +6,6 @@ langchain-openai==0.3.28
 openai==1.99.3
 
 colorlog==6.9.0
+
+python-docx==1.2.0
+PyPDF2==3.0.1
