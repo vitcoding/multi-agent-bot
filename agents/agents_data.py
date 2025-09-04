@@ -8,7 +8,7 @@ AGENTS_DATA = (
 AGENTS_ROUTES = (
     "Time or weekday queries -> time_agent",
     "Summarization queries -> summary_agent",
-    "Media processing queries (split, merge, video to audio) -> media_agent",
+    "Media processing queries (split, merge, video to audio, get file metadata) -> media_agent",
     "Otherwise, handle the request yourself",
 )
 
